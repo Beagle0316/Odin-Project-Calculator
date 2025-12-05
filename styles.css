@@ -1,12 +1,14 @@
 /*For all flex items*/
 body,
 .calculatorChasis,
-.display{
+.display,
+.buttonContainer{
     display:flex;
 }
 /*For all squares and buttons*/
 .calculatorChasis,
-.display{
+.display,
+.buttonContainer{
     box-sizing: border-box;
     border-radius: 10px;
     border: 6px solid rgb(126, 124, 124);
@@ -17,6 +19,8 @@ body{
 }
 
 .calculatorChasis{
+    flex-direction: column;
+    align-items: center;
     width: 400px;
     height: 576px;
     background-color: rgb(68, 68, 68);
@@ -25,6 +29,15 @@ body{
 
 .display{
     background-color: rgb(34, 34, 34);
-    width: 400px;
+    width: 364px;
     height: 144px;
+    margin-bottom: 8px;
+    flex: auto;
+}
+
+.buttonContainer{
+    background-color: rgb(59, 59, 59);
+    width: 364px;
+    height: 432px;
+    flex: auto;
 }
