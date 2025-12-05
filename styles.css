@@ -1,3 +1,30 @@
+/*For all flex items*/
+body,
+.calculatorChasis,
+.display{
+    display:flex;
+}
+/*For all squares and buttons*/
+.calculatorChasis,
+.display{
+    box-sizing: border-box;
+    border-radius: 10px;
+    border: 6px solid rgb(126, 124, 124);
+}
+
 body{
-    display: flex;
+    background-color: rgb(37, 37, 37);
+}
+
+.calculatorChasis{
+    width: 400px;
+    height: 576px;
+    background-color: rgb(68, 68, 68);
+    padding: 12px;
+}
+
+.display{
+    background-color: rgb(34, 34, 34);
+    width: 400px;
+    height: 144px;
 }
