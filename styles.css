@@ -6,7 +6,7 @@ body,
 .buttonRow{
     display:flex;
 }
-/*For all squares and buttons*/
+/*For all containers*/
 .calculatorChasis,
 .display,
 .buttonContainer{
@@ -15,14 +15,7 @@ body,
     border: 6px solid rgb(126, 124, 124);
 }
 
-.calculatorButton.operator{
-    background-color: rgb(243, 195, 123);
-}
 
-.calculatorButton.equals,
-.calculatorButton.clear{
-    background-color: rgb(133, 36, 36);
-}
 body{
     background-color: rgb(37, 37, 37);
 }
@@ -52,15 +45,12 @@ body{
     text-overflow: ellipsis;
 }
 
-/*
-.displayExpression{
-    color:rgb(151, 151, 151);
-    background-color: aquamarine;
-    text-wrap: wrap;
-    font-size: 50px;
-    flex: 0 1 auto;
+button{
+    box-sizing: border-box;
+    border-radius: 10px;
+    width: 72px;
+    height: 60px;
 }
-*/
 
 .buttonContainer{
     flex-direction: column;
@@ -78,11 +68,19 @@ body{
 
     margin-bottom: 8px;
 }
+
 .calculatorButton{
-    box-sizing: border-box;
-    border-radius: 10px;
     border: 1px solid rgb(126, 124, 124);
     background-color: rgb(161, 161, 161);
-    width: 72px;
-    height: 60px;
+}
+
+.equals,
+.clear{
+    border: 1px solid rgb(126, 124, 124);
+    background-color: rgb(133, 36, 36);
+}
+
+.operator{
+    border: 1px solid rgb(126, 124, 124);
+    background-color: rgb(197, 148, 57);
 }
