@@ -32,25 +32,47 @@ function operate(nNumber1, nNumber2, cOperator){
     }
 }
 
+
 function main(){
     const buttons = document.querySelectorAll('button');
+    const calculatorDisplay = document.querySelector('display');
+    let currentVariable = 1;
 
     buttons.forEach(button => {
-        const buttonType = button.className;
-        const buttonContent = button.innerHTML;
+         let buttonType = button.className;
+         let buttonContent = button.innerHTML;
         
         button.addEventListener('click', function(event){
-            alert(buttonType);
-            alert(buttonContent);
-            operate(buttonType, buttonContent);
+            if (buttonType == "calculatorButton"){
+                if (currentVariable == 1){
+                    if (nNumber1 == undefined){
+                        nNumber1 = Number(buttonContent);
+                    }
+                    else{
+                        nNumber1 *= 10;
+                        nNumber1 += Number(buttonContent);
+                    }
+                    currentDisplay = nNumber1;
+                }
+                else{
+                    if (nNumber2 == undefined){
+                        nNumber2 = Number(buttonContent);
+                    }
+                    else{
+                        nNumber2 *= 10;
+                        nNumber2 += Number(buttonContent);
+                    }
+                    currentDisplay = nNumber2;
+                } 
+            }
         });
     });
 }
 
 // start of program
-let nNumber1 = null;
-let nNumber2 = null;
-let nCurrentAnswer = null;
-let cOperator = null;
+let nNumber1 = undefined;
+let nNumber2 = undefined;
+let nCurrentAnswer = undefined;
+let cOperator = undefined;
 
 main();
