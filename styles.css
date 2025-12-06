@@ -37,12 +37,30 @@ body{
 }
 
 .display{
+    color:rgb(151, 151, 151);
     background-color: rgb(34, 34, 34);
+    align-items: center;
+    justify-content: flex-start;
+    font-size: 70px;
     width: 364px;
     height: 144px;
-    margin-bottom: 8px;
-    flex: auto;
+    padding-right: 8px;
+    margin: 8px 8px 8px 8px;
+    direction: rtl;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
+
+/*
+.displayExpression{
+    color:rgb(151, 151, 151);
+    background-color: aquamarine;
+    text-wrap: wrap;
+    font-size: 50px;
+    flex: 0 1 auto;
+}
+*/
 
 .buttonContainer{
     flex-direction: column;
