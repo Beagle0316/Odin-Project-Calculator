@@ -33,13 +33,12 @@ body{
     color:rgb(151, 151, 151);
     background-color: rgb(34, 34, 34);
     align-items: center;
-    justify-content: flex-start;
+    justify-content: flex-end;
     font-size: 70px;
     width: 364px;
     height: 144px;
     padding-right: 8px;
     margin: 8px 8px 8px 8px;
-    direction: rtl;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
