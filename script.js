@@ -35,34 +35,36 @@ function operate(nNumber1, nNumber2, cOperator){
 
 function main(){
     const buttons = document.querySelectorAll('button');
-    const calculatorDisplay = document.querySelector('display');
+    const calculatorDisplay = document.querySelector('.display');
     let currentVariable = 1;
 
     buttons.forEach(button => {
          let buttonType = button.className;
          let buttonContent = button.innerHTML;
         
-        button.addEventListener('click', function(event){
+        button.addEventListener('click', function(){
             if (buttonType == "calculatorButton"){
                 if (currentVariable == 1){
-                    if (nNumber1 == undefined){
+                    if (nNumber1 == null){
                         nNumber1 = Number(buttonContent);
+                        calculatorDisplay.innerHTML = buttonContent;
                     }
                     else{
                         nNumber1 *= 10;
                         nNumber1 += Number(buttonContent);
+                        calculatorDisplay.innerHTML += buttonContent;
                     }
-                    currentDisplay = nNumber1;
                 }
                 else{
-                    if (nNumber2 == undefined){
+                    if (nNumber2 == null){
                         nNumber2 = Number(buttonContent);
+                        calculatorDisplay.innerHTML = buttonContent;
                     }
                     else{
                         nNumber2 *= 10;
                         nNumber2 += Number(buttonContent);
+                        calculatorDisplay.innerHTML += buttonContent;
                     }
-                    currentDisplay = nNumber2;
                 } 
             }
         });
@@ -70,9 +72,9 @@ function main(){
 }
 
 // start of program
-let nNumber1 = undefined;
-let nNumber2 = undefined;
-let nCurrentAnswer = undefined;
-let cOperator = undefined;
+let nNumber1 = null;
+let nNumber2 = null;
+let nCurrentAnswer = null;
+let cOperator = null;
 
 main();
