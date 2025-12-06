@@ -78,7 +78,7 @@ function main(){
                     calculatorDisplay.innerHTML += cOperator;
                 }
                 else{
-                    nCurrentAnswer = operate(nNumber1, nNumber2, cOperator);
+                    nCurrentAnswer = operate(nNumber1, nNumber2, cOperator).toFixed(2);
                     nNumber1 = nCurrentAnswer;
                     nNumber2 = null;
                     cOperator = buttonContent;
@@ -91,7 +91,7 @@ function main(){
                 }
             }
             else if (buttonType == "equals"){
-                nCurrentAnswer = operate(nNumber1, nNumber2, cOperator);
+                nCurrentAnswer = operate(nNumber1, nNumber2, cOperator).toFixed(2);
                 nNumber1 = nCurrentAnswer;
                 nNumber2 = null;
                 currentVariable = 0;
