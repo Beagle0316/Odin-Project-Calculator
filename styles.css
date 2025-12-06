@@ -19,7 +19,8 @@ body,
     background-color: rgb(243, 195, 123);
 }
 
-.calculatorButton.equals{
+.calculatorButton.equals,
+.calculatorButton.clear{
     background-color: rgb(133, 36, 36);
 }
 body{
