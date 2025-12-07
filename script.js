@@ -37,6 +37,12 @@ function operate(nNumber1, nNumber2, cOperator){
     }
 }
 
+function clearCalculator(){
+    nNumber1 = null;
+    nNumber2 = null;
+    cOperator = null;
+    nCurrentAnswer = null;
+}
 
 function main(){
     const buttons = document.querySelectorAll('button');
@@ -48,62 +54,79 @@ function main(){
          let buttonContent = button.innerHTML;
         
         button.addEventListener('click', function(){
-            if (buttonType == "calculatorButton"){
-                if (currentVariable == 0){
-                    if (nNumber1 == null){
+            switch (buttonType){
+                case "calculatorButton":
+                    if (currentVariable == 0){
+                        if (nNumber1 == null){
+                            nNumber1 = Number(buttonContent);
+                            calculatorDisplay.innerHTML = buttonContent;
+                        }
+                        else{
+                            nNumber1 *= 10;
+                            nNumber1 += Number(buttonContent);
+                            calculatorDisplay.innerHTML += buttonContent;
+                        }
+                    }
+                    else if (currentVariable == 1){
+                        if (nNumber2 == null){
+                            nNumber2 = Number(buttonContent);
+                        }
+                        else{
+                            nNumber2 *= 10;
+                            nNumber2 += Number(buttonContent);
+                        }
+                        calculatorDisplay.innerHTML += buttonContent;
+                    } 
+                    else{
+                        clearCalculator();
+                        currentVariable = 0;
                         nNumber1 = Number(buttonContent);
                         calculatorDisplay.innerHTML = buttonContent;
                     }
-                    else{
-                        nNumber1 *= 10;
-                        nNumber1 += Number(buttonContent);
-                        calculatorDisplay.innerHTML += buttonContent;
+                    break;
+            
+                case "operator":
+                    if (cOperator == null || nNumber2 != null){
+                        if (currentVariable == 0){
+                            currentVariable = 1;
+                            cOperator = buttonContent;
+                            calculatorDisplay.innerHTML += buttonContent;
+                        }
+                        else if (currentVariable == 1){
+                            nCurrentAnswer = operate(nNumber1, nNumber2, cOperator);
+                            if (nCurrentAnswer != "Math Error"){
+                                nCurrentAnswer = nCurrentAnswer.toFixed(2);
+                                cOperator = buttonContent;
+                                nNumber1 = nCurrentAnswer;
+                                nNumber2 = null;
+                                calculatorDisplay.innerHTML = nCurrentAnswer + cOperator;
+                            }
+                            else{
+                                currentVariable = 2;
+                                calculatorDisplay.innerHTML = nCurrentAnswer;
+                            }
+                        }
                     }
-                }
-                else{
-                    if (nNumber2 == null){
-                        nNumber2 = Number(buttonContent);
+                    break;
+            
+            
+                case "equals":
+                    if (currentVariable == 1){
+                        nCurrentAnswer = operate(nNumber1, nNumber2, cOperator);
+                        if (nCurrentAnswer != "Math Error"){
+                            nCurrentAnswer = nCurrentAnswer.toFixed(2);
+                        }
+                        calculatorDisplay.innerHTML = nCurrentAnswer;
+                        currentVariable = 2;
                     }
-                    else{
-                        nNumber2 *= 10;
-                        nNumber2 += Number(buttonContent);
-                    }
-                    calculatorDisplay.innerHTML += buttonContent;
-                } 
-            }
-            else if (buttonType == "operator"){
-                if (currentVariable == 0){
-                    currentVariable = 1;
-                    cOperator = buttonContent;
-                    calculatorDisplay.innerHTML += cOperator;
-                }
-                else{
-                    nCurrentAnswer = operate(nNumber1, nNumber2, cOperator).toFixed(2);
-                    nNumber1 = nCurrentAnswer;
-                    nNumber2 = null;
-                    cOperator = buttonContent;
-                    if (nCurrentAnswer != "Math Error"){
-                        calculatorDisplay.innerHTML = nCurrentAnswer + cOperator;
-                    }
-                    else{
-                        calculatorDisplay.innerHTML = nCurrentAnswer; 
-                    }
-                }
-            }
-            else if (buttonType == "equals"){
-                nCurrentAnswer = operate(nNumber1, nNumber2, cOperator).toFixed(2);
-                nNumber1 = nCurrentAnswer;
-                nNumber2 = null;
-                currentVariable = 0;
-                calculatorDisplay.innerHTML = nCurrentAnswer;
-            }
-            else{
-                currentVariable = 0;
-                nNumber1 = null;
-                nNumber2 = null;
-                nCurrentAnswer = null;
-                cOperator = null;
-                calculatorDisplay.innerHTML = 0;
+             
+                    break;
+                
+            
+                case "clear": 
+                    clearCalculator();
+                    currentVariable = 0;
+                    calculatorDisplay.innerHTML = 0;
             }
         });
     });
