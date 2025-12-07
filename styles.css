@@ -40,8 +40,7 @@ body{
     padding-right: 8px;
     margin: 8px 8px 8px 8px;
     white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    overflow-x: auto;
 }
 
 button{
