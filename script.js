@@ -128,6 +128,12 @@ function main(){
         button.addEventListener('click', function(){
             clickEvent(buttonType, buttonContent)
         });
+        button.addEventListener('mouseover', function(){
+            button.style.filter = "brightness(50%)";
+        });
+        button.addEventListener('mouseout', function(){
+            button.style.filter = "brightness(1)";
+        });
     });
 }
 
